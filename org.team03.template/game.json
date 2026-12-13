@@ -1,0 +1,18 @@
+{
+  "manifestVersion": "1.0",
+  "id": "org.team03.template",
+  "version": "0.1.0",
+  "name": "Template",
+  "description": "Template Game",
+  "authors": ["Team 03"],
+  "icon": "icon.png.txt",
+  "players": { "min": 1, "max": 4 },
+  "capabilities": {
+    "declare": ["dice.roll", "storage.local"]
+  },
+  "scripts": {
+    "install": { "entry": "scripts/install.lua" },
+    "run": { "entry": "scripts/run.lua" },
+    "uninstall": { "entry": "scripts/uninstall.lua" }
+  }
+}
