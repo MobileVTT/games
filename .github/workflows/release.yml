@@ -1,0 +1,31 @@
+name: Create new release
+
+on:
+  push:
+    branches:
+      - main
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package games and generate catalog.json
+        run: python3 .github/scripts/build_catalog.py dist
+
+      - name: Create tag and publish Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Game Catalog v${{ github.run_number }}
+          files: dist/*
+          prerelease: false
