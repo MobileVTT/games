@@ -26,7 +26,7 @@ def build_package(game_dir, out_dir):
             if file_path.is_file():
                 archive.write(file_path, arcname=file_path.relative_to(game_dir).as_posix())
 
-    return {"id": game_id, "file": zip_name}
+    return {"id": game_id, "version": version, "file": zip_name}
 
 def main():
     out_name = sys.argv[1] if len(sys.argv) > 1 else "dist"
