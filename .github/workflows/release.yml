@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Package games and generate catalog.json
-        run: python3 .github/scripts/build_catalog.py dist
+        run: python3 .github/scripts/build_catalog.py dist "v${{ github.run_number }}"
 
       - name: Create tag and publish Release
         uses: softprops/action-gh-release@v3

@@ -1,0 +1,17 @@
+{
+  "manifestVersion": "1.1",
+  "id": "org.team03.testgame",
+  "version": "0.1.0",
+  "name": "Test Game",
+  "description": "Collect points for 60 seconds. Everybody plays at the same time.",
+  "authors": ["Team 03"],
+  "players": { "min": 2, "max": 4 },
+  "capabilities": {
+    "declare": [
+      { "id": "dice.roll", "blocking": false },
+      { "id": "timer.schedule", "blocking": true },
+      { "id": "scoreboard.update", "blocking": true }
+    ]
+  },
+  "scripts": { "run": { "entry": "scripts/run.lua" } }
+}
